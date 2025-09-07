@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+
+    <title>Document</title>
+</head>
+
+<body>
+    <nav class="navbar navbar-dark bg-info p-3">
+        <a href="" class="navbar-brand fs-3">Employee Details</a>
+        <div class="position-relative" style="width: 300px;">
+            <i class="bi bi-search position-absolute top-50 end-0 translate-middle-y me-3 text-muted"></i>
+            <input type="search" id="searchbox" class="form-control ps-3 pe-5" placeholder="Search the names...">
+            
+        </div>
+
+
+    </nav>
+
+    <table class="table border mt-5 m-3">
+        <thead>
+            <tr class="text-center">
+                <th scope="col">Id</th>
+                <th scope="col">Name</th>
+                <th scope="col">Gender</th>
+                <th scope="col">Salary</th>
+            </tr>
+        </thead>
+        <tbody id="table" class="text-center">
+
+        </tbody>
+    </table>
+    <div class="mt-4 text-center d-flex justify-content-evenly">
+        <button class="btn btn-warning" id="All">All Employees</button>
+        <button class="btn btn-warning" id="male">Male</button>
+        <button class="btn btn-warning" id="fe">Female</button>
+    </div>
+
+
+
+    <script>
+        let emp = [
+            { id: 101, ename: 'Yuva', gender: 'male', sal: 200000 },
+            { id: 102, ename: 'Gokul', gender: 'male', sal: 300000 },
+            { id: 103, ename: 'Sri', gender: 'female', sal: 500000 },
+            { id: 104, ename: 'Kavya', gender: 'female', sal: 100000 },
+            { id: 105, ename: 'Divya', gender: 'female', sal: 600000 },
+            { id: 106, ename: 'Rajesh', gender: 'male', sal: 500000 },
+
+        ]
+        let Allemp = document.getElementById("All");
+        let male = document.getElementById("male");
+        let female = document.getElementById("fe");
+        let tbody = document.getElementById('table');
+        let searchbox = document.getElementById("searchbox");
+
+
+        function display(data) {
+            res = ""
+            data.forEach((ele) => {
+                res += `<tr>
+                    <td>${ele.id}</td>
+                    <td>${ele.ename}</td>
+                    <td>${ele.gender}</td>
+                    <td>${ele.sal}</td>
+                </tr>`
+
+
+            })
+            tbody.innerHTML = res;
+
+
+        };
+
+
+        let males = emp.filter((ele) => {
+            if (ele.gender == 'male') {
+                return ele
+            }
+        })
+        let females = emp.filter((ele) => {
+            if (ele.gender == 'female') {
+                return ele
+            }
+        })
+        console.log(females);
+
+        Allemp.addEventListener("click", () => {
+            display(emp);
+        })
+
+        male.addEventListener("click", () => {
+            display(males);
+        })
+        female.addEventListener("click", () => {
+            display(females);
+        })
+
+        searchbox.addEventListener("input", () => {
+            let query = searchbox.value.trim().toLowerCase();
+
+
+            let filtered = emp.filter((ele) => {
+                return ele.ename.toLowerCase().includes(query);
+            });
+
+            display(filtered);
+        });
+
+
+
+
+    </script>
+
+</body>
+
+</html>
